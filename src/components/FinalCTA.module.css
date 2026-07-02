@@ -1,0 +1,43 @@
+.section {
+  background: var(--bg-secondary);
+  padding: 96px 0;
+  text-align: center;
+}
+
+.heading {
+  font-size: 32px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.highlight {
+  color: var(--green);
+}
+
+.sub {
+  font-size: 15px;
+  color: var(--gray);
+  max-width: 460px;
+  margin: 0 auto 32px;
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .ctaRow {
+    flex-direction: column;
+  }
+
+  .ctaRow a {
+    width: 100%;
+  }
+}
