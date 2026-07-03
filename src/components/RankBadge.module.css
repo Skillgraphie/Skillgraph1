@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gold {
+  color: #f0b429;
+  background: rgba(240, 180, 41, 0.12);
+  border-color: rgba(240, 180, 41, 0.35);
+}
+
+.silver {
+  color: #c7cdd6;
+  background: rgba(199, 205, 214, 0.12);
+  border-color: rgba(199, 205, 214, 0.3);
+}
+
+.bronze {
+  color: #d08a5b;
+  background: rgba(208, 138, 91, 0.12);
+  border-color: rgba(208, 138, 91, 0.3);
+}
+
+.elite {
+  color: var(--green);
+  background: rgba(0, 229, 160, 0.12);
+  border-color: rgba(0, 229, 160, 0.35);
+}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import styles from "./Nav.module.css";
 import buttons from "./Buttons.module.css";
+import logo from "../assets/logo.png";
 
 const NAV_LINKS = [
   { label: "Features", href: "#features" },
@@ -24,8 +26,7 @@ export function Nav() {
     <header className={`${styles.nav} ${scrolled ? styles.scrolled : ""}`}>
       <div className={`container ${styles.inner}`}>
         <a href="#top" className={styles.logo}>
-          <span className={styles.logoMark}>SG</span>
-          skillgraph
+          <img src={logo} alt="SkillGraph" className={styles.logoImg} />
         </a>
 
         <nav className={styles.links} aria-label="Primary">
@@ -37,12 +38,12 @@ export function Nav() {
         </nav>
 
         <div className={styles.actions}>
-          <a href="/auth/linkedin" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
+          <Link to="/login" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
             Log in
-          </a>
-          <a href="/auth/linkedin" className={`${buttons.btn} ${buttons.primary} ${buttons.small}`}>
+          </Link>
+          <Link to="/login" className={`${buttons.btn} ${buttons.primary} ${buttons.small}`}>
             Get started
-          </a>
+          </Link>
         </div>
 
         <button
@@ -69,12 +70,12 @@ export function Nav() {
           </a>
         ))}
         <div className={styles.mobileActions}>
-          <a href="/auth/linkedin" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
+          <Link to="/login" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
             Log in
-          </a>
-          <a href="/auth/linkedin" className={`${buttons.btn} ${buttons.primary} ${buttons.small}`}>
+          </Link>
+          <Link to="/login" className={`${buttons.btn} ${buttons.primary} ${buttons.small}`}>
             Get started
-          </a>
+          </Link>
         </div>
       </div>
     </header>

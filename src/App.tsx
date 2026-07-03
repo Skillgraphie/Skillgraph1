@@ -1,22 +1,28 @@
-import { Nav } from "./components/Nav";
-import { Hero } from "./components/Hero";
-import { FeatureGrid } from "./components/FeatureGrid";
-import { SkillExchange } from "./components/SkillExchange";
-import { FinalCTA } from "./components/FinalCTA";
-import { Footer } from "./components/Footer";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./auth/AuthContext";
+import { ProtectedRoute } from "./auth/ProtectedRoute";
+import { Landing } from "./pages/Landing";
+import { Login } from "./pages/Login";
+import { Profile } from "./pages/Profile";
 
 function App() {
   return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <FeatureGrid />
-        <SkillExchange />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
