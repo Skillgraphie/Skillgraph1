@@ -27,6 +27,7 @@ export function Nav() {
       <div className={`container ${styles.inner}`}>
         <a href="#top" className={styles.logo}>
           <img src={logo} alt="SkillGraph" className={styles.logoImg} />
+          <span className={styles.betaBadge}>BETA · Cork</span>
         </a>
 
         <nav className={styles.links} aria-label="Primary">

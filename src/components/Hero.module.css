@@ -74,12 +74,11 @@
   margin-bottom: 32px;
 }
 
-.ctaRow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
+.linkedinBtn {
+  width: 100%;
+  max-width: 480px;
+  justify-content: center;
+  margin-bottom: 16px;
 }
 
 .trustRow {
@@ -89,10 +88,105 @@
   flex-wrap: wrap;
   font-size: 13px;
   color: var(--gray);
+  margin-bottom: 28px;
 }
 
 .trustSep {
   color: var(--border-soft);
+}
+
+.divider {
+  max-width: 480px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.emailRow {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin-bottom: 10px;
+}
+
+.emailInput {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-secondary);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.emailInput:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.sendBtn {
+  flex-shrink: 0;
+}
+
+.emailHint {
+  font-size: 12px;
+  color: var(--gray);
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 480px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-softer);
+  font-size: 13px;
+  color: var(--gray);
+  flex-wrap: wrap;
+}
+
+.bottomLeft a {
+  color: var(--green);
+}
+
+.bottomLeft a:hover {
+  color: var(--green-hover);
+}
+
+.bottomRight {
+  display: flex;
+  gap: 16px;
+}
+
+.bottomRight a:hover {
+  color: var(--white);
 }
 
 @media (max-width: 1024px) {
