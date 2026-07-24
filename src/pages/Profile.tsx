@@ -51,9 +51,9 @@ export function Profile() {
             </div>
 
             <div className={styles.headerActions}>
-              <button type="button" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
+              <Link to="/profile/edit" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
                 Edit profile
-              </button>
+              </Link>
               <button type="button" className={`${buttons.btn} ${buttons.primary} ${buttons.small}`}>
                 Share profile
               </button>
