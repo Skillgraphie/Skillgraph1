@@ -1,14 +1,19 @@
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import styles from "./Profile.module.css";
 import buttons from "../components/Buttons.module.css";
 import { RankBadge } from "../components/RankBadge";
 import { VerifiedBadge } from "../components/VerifiedBadge";
+import { EditSkillsModal } from "../components/EditSkillsModal";
 import { useAuth } from "../auth/AuthContext";
+import { useSkills } from "../skills/SkillsContext";
 import logo from "../assets/logo.png";
 
 export function Profile() {
   const { user, logout } = useAuth();
+  const { offering, needed } = useSkills();
   const navigate = useNavigate();
+  const [skillsModalOpen, setSkillsModalOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -84,7 +89,11 @@ export function Profile() {
         <div className={styles.section}>
           <div className={styles.sectionHeader}>
             <span className={styles.sectionTitle}>Skills</span>
-            <button type="button" className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}>
+            <button
+              type="button"
+              className={`${buttons.btn} ${buttons.ghost} ${buttons.small}`}
+              onClick={() => setSkillsModalOpen(true)}
+            >
               Edit skills
             </button>
           </div>
@@ -92,18 +101,26 @@ export function Profile() {
           <div className={styles.tagGroup}>
             <span className={styles.tagGroupLabel}>Offering</span>
             <div className={styles.tags}>
-              <span className={styles.offeringTag}>Brand design</span>
-              <span className={styles.offeringTag}>Identity</span>
-              <span className={styles.offeringTag}>UI design</span>
+              {offering.map((skill) => (
+                <span key={skill} className={styles.offeringTag}>
+                  {skill}
+                </span>
+              ))}
             </div>
 
             <span className={styles.tagGroupLabel}>Looking for</span>
             <div className={styles.tags}>
-              <span className={styles.wantingTag}>Backend dev</span>
+              {needed.map((skill) => (
+                <span key={skill} className={styles.wantingTag}>
+                  {skill}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </main>
+
+      <EditSkillsModal open={skillsModalOpen} onClose={() => setSkillsModalOpen(false)} />
     </div>
   );
 }
